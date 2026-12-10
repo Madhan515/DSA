@@ -1,38 +1,20 @@
-package D3T1;
+package D4T2;
+
 
 import java.util.HashSet;
-import java.util.Scanner;
 
 public class FindDuplicateElements {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        int[] arr = {1, 2, 3, 2, 4, 1, 5};
 
-        int n = sc.nextInt();
-        int[] arr = new int[n];
-
-        for(int i = 0;i<n;i++){
-            arr[i] = sc.nextInt();
-        }
-
-        HashSet<Integer> seen = new HashSet<>();
+        HashSet<Integer> set = new HashSet<>();
         HashSet<Integer> duplicate = new HashSet<>();
 
-        for(int i =0; i < n; i++){
-            if(!seen.add(arr[i])){
-                duplicate.add(arr[i]);
-            }
+        for (int x : arr) {
+            if (!set.add(x))
+                duplicate.add(x);
         }
 
-        System.out.println("Duplicate Elements:");
-
-        if(duplicate.isEmpty()){
-            System.out.println("No duplicate found");
-        }else{
-            for(int num : arr){
-                if(duplicate.remove(num)){
-                    System.out.println(num + " ");
-                }
-            }
-        }
+        System.out.println(duplicate);
     }
 }

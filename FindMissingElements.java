@@ -1,31 +1,15 @@
-package D3T1;
-
-import java.util.Scanner;
+package D4T2;
 
 public class FindMissingElements {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        int[] arr = {1, 2, 4, 5};
+        int n = 5;
 
-        int n = sc.nextInt();
+        int sum = n * (n + 1) / 2;
 
-        if(n < 1){
-            System.out.println("Invalid N");
-            return;
-        }
+        for (int x : arr)
+            sum -= x;
 
-        int[] arr = new int[n-1];
-
-        long sum = 0;
-
-        for(int i = 0; i < n-1; i++){
-            arr[i] = sc.nextInt();
-            sum += arr[i];
-        }
-
-        long total = (long) n * (n + 1) / 2;
-        long missing = total - sum;
-
-        System.out.println("Missing Number:" + missing);
-
+        System.out.println("Missing: " + sum);
     }
 }
