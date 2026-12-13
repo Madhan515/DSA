@@ -1,0 +1,29 @@
+package D13T;
+
+
+import java.util.Scanner;
+
+public class CountEvenandOddDigits {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = Math.abs(sc.nextInt());
+
+        int even = 0, odd = 0;
+
+        if (n == 0) even++;
+
+        while (n > 0) {
+            int digit = n % 10;
+
+            if (digit % 2 == 0)
+                even++;
+            else
+                odd++;
+
+            n /= 10;
+        }
+
+        System.out.println("Even = " + even);
+        System.out.println("Odd = " + odd);
+    }
+}
